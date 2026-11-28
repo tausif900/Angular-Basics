@@ -1,0 +1,36 @@
+<p>form-handling-1 works!</p>
+
+<form action="" class="m-5 border border-dark p-5 container" (ngSubmit)="onSubmit(form)" #form="ngForm">
+
+
+  <label for="">Enter name</label>
+  <input type="text" class="mb-3" name="username" #username="ngModel" ngModel required minlength="2">
+  <div *ngIf="username.invalid && (username.touched || username.dirty)">
+    <small class="text-danger" *ngIf="username?.errors?.['required']">Username is required</small>
+    <small class="text-danger" *ngIf="username?.errors?.['minlength']">Minimum 2 characters are required</small>
+  </div>
+  <br>
+
+
+  <label for="">Enter email</label>
+  <input type=" email" class="mb-3" name="email" #email="ngModel" ngModel required email>
+  <div *ngIf="email.invalid && (email.touched || email.dirty)">
+    <small class="text-danger" *ngIf="email?.errors?.['required']">email is required</small>
+    <small class="text-danger" *ngIf="email?.errors?.['email']">Provide a valid email</small>
+  </div>
+  <br>
+
+  <label for="">Enter age </label>
+  <input type="number" name="age" #age="ngModel" ngModel required age min="14" max="100">
+  <div *ngIf="age.invalid && (age.touched || age.dirty)">
+    <small class="text-danger" *ngIf="age?.errors?.['required']">enter age</small>
+    <small class="text-danger" *ngIf="age?.errors?.['min']">Minimum age 14 is required</small>
+    <small class="text-danger" *ngIf="age?.errors?.['max']">Maximum age 100 is required</small>
+  </div>
+  <br>
+
+
+  <input type="submit">
+
+
+</form>

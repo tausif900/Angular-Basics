@@ -1,0 +1,15 @@
+<p>products works!</p>
+
+<div class="product-grid">
+  <article *ngFor="let p of products" class="product-card">
+    <div class="product-image-wrap">
+      <img [src]="p.image" [alt]="p.title" class="product-image">
+    </div>
+    <div class="product-card-body">
+      <h1>{{p.category}}</h1>
+      <h2 class="product-title">{{ p.title }}</h2>
+      <p class="product-description">{{ p.description }}</p>
+    </div>
+    <a class="btn btn-primary w-2" [routerLink]="[`/product-detail/${p.id}`]">View Details</a>
+  </article>
+</div>

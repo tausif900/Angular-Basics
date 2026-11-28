@@ -1,0 +1,35 @@
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+      <div class="card shadow-sm">
+        <div class="card-body p-4">
+          <h2 class="card-title mb-4">Contact Form</h2>
+
+          <form [formGroup]="formGroup" (ngSubmit)="onSubmit()">
+            <div class="mb-3">
+              <label class="form-label">Full name</label>
+              <input type="text" class="form-control" placeholder="Enter your full name" formControlName="name">
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Email address</label>
+              <input type="email" class="form-control" placeholder="name@example.com" formControlName="email">
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Age</label>
+              <input type="number" class="form-control" placeholder="Enter age" formControlName="age">
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label" placeholder="Enter password">Password</label>
+              <input type="password" class="form-control" formControlName="password">
+            </div>
+
+            <button type="submit" class="btn btn-primary">Submit</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
